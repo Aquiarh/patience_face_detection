@@ -4,11 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Patience Face Recognition | Korbla Patience Aku Dela</title>
-  <link rel="manifest" href="/manifest.json" />
-   <meta name="theme-color" content="#0284c7" />
-   <meta name="apple-mobile-web-app-capable" content="yes" />
-   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -110,10 +105,6 @@
           <span class="w-2 h-2 rounded-full bg-amber-400" id="api_dot"></span>
           <span id="api_status_text">Checking API...</span>
         </span>
-         <button id="install_app_btn" onclick="installPWA()" class="hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold transition cursor-pointer">
-          <i class="fa-solid fa-download"></i>
-            <span>Install App</span>
-        </button>
         <a href="https://github.com/Aquiarh/patience_face_detection" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium border border-slate-600 transition">
           <i class="fa-brands fa-github text-base"></i>
@@ -909,28 +900,6 @@
         options: { plugins: { legend: { labels: { color: "#cbd5e1" } } }, scales: { x: { title: { display: true, text: "Normalized Width", color: "#94a3b8" }, ticks: { color: "#94a3b8" } }, y: { title: { display: true, text: "Normalized Height", color: "#94a3b8" }, ticks: { color: "#94a3b8" } } } }
       });
     });
-
-    let deferredInstallPrompt = null;
-
-   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch(console.error);
-     });
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-     e.preventDefault();
-     deferredInstallPrompt = e;
-     document.getElementById("install_app_btn").classList.remove("hidden");
-     });
-
-    async function installPWA() {
-     if (!deferredInstallPrompt) return;
-     deferredInstallPrompt.prompt();
-     await deferredInstallPrompt.userChoice;
-     deferredInstallPrompt = null;
-     document.getElementById("install_app_btn").classList.add("hidden");
-     }
   </script>
 </body>
 </html>
